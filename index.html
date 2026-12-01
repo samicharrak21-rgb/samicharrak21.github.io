@@ -191,7 +191,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .toast.show{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
-</head>
+<style id="x2">
+.totop{position:fixed;bottom:22px;left:22px;z-index:90;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.04);backdrop-filter:blur(10px);color:#fff;cursor:pointer;opacity:0;transform:translateY(20px) scale(.8);transition:.4s;display:grid;place-items:center;font-size:18px}
+.totop.on{opacity:1;transform:none}.totop svg{position:absolute;inset:0;transform:rotate(-90deg)}.totop circle{fill:none;stroke-width:2}
+.totop .bgc{stroke:rgba(255,255,255,.12)}.totop .fg{stroke:url(#tg);stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:151}
+.head h2{transition:letter-spacing .8s cubic-bezier(.2,.8,.2,1)}.head:not(.in) h2{letter-spacing:.25em;filter:blur(6px);opacity:.2}.head.in h2{filter:none;opacity:1;transition:all 1s cubic-bezier(.2,.8,.2,1)}
+.aurora{position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(40% 35% at 20% 30%,rgba(124,92,255,.14),transparent 70%),radial-gradient(35% 30% at 80% 70%,rgba(0,220,200,.10),transparent 70%),radial-gradient(30% 30% at 60% 10%,rgba(212,175,55,.08),transparent 70%);animation:aur 22s ease-in-out infinite alternate;filter:blur(20px)}
+@keyframes aur{to{transform:translate(4%,-3%) rotate(8deg) scale(1.1)}}
+.ripple{position:fixed;width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.6);pointer-events:none;z-index:999;transform:translate(-50%,-50%);animation:rp .7s ease-out forwards}
+@keyframes rp{to{width:120px;height:120px;opacity:0}}
+@media (prefers-reduced-motion:reduce){.aurora{animation:none}.head:not(.in) h2{letter-spacing:normal;filter:none;opacity:1}}
+</style><style id="i18n">
+.lang{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:inherit;font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.08em;padding:9px 14px;border-radius:999px;cursor:pointer;transition:background .3s,border-color .3s;flex-shrink:0}
+.lang:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}
+body{transition:opacity .35s ease}body.swap{opacity:0}
+html[lang=en] body{font-family:'Space Grotesk','IBM Plex Sans Arabic',sans-serif}
+</style></head>
 <body>
 <div id="loader"><div class="n"><span id="ln">0</span>%</div></div>
 <div class="progress" id="prog"></div>
@@ -202,6 +217,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  <a href="#top" class="brand en"><i></i>SAMI/CHARRAK</a>
  <nav id="nav"><a href="#skills">المهارات</a><a href="#projects">المشاريع</a><a href="#apps">التطبيقات</a><a href="#timeline">المسيرة</a><a href="#certs">الشهادات</a></nav>
  <a href="#contact" class="hbtn mag">تواصل</a>
+ <button class="lang mag" id="lang" aria-label="Switch language">EN</button>
  <button class="burger" id="burger" aria-label="القائمة">☰</button>
 </header>
 
@@ -267,7 +283,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
    <h3>تطبيق سَكِينَة — <span class="en">Sakina</span></h3>
    <p>رفيقك اليومي للصلاة والذكر والقرآن. مواقيت دقيقة، مصحف كامل بـ 114 سورة، أذكار الصباح والمساء، سبحة، قبلة، و3 ودجت للشاشة الرئيسية — في تطبيق واحد هادئ.</p>
    <div class="chips" style="margin-bottom:26px"><span class="chip">مواقيت الصلاة</span><span class="chip">114 سورة</span><span class="chip">الأذكار والسبحة</span><span class="chip">اتجاه القبلة</span><span class="chip">3 ودجت</span><span class="chip">بلا إعلانات</span></div>
-   <div class="cta" style="margin:0"><a class="btn p mag" target="_blank" rel="noreferrer" href="https://sakina-woad.vercel.app/">زيارة موقع التطبيق ↗</a><a class="btn mag" target="_blank" rel="noreferrer" href="https://www.mediafire.com/file/55cml1urf2r1ws8/sakina.apk/file"
+   <div class="cta" style="margin:0"><a class="btn p mag" target="_blank" rel="noreferrer" href="https://sakina-woad.vercel.app/">زيارة موقع التطبيق ↗</a><a class="btn mag" target="_blank" rel="noreferrer" href="https://www.mediafire.com/file/55cml1urf2r1ws8/sakina.apk/file">تحميل APK ↓</a></div>
+  </div>
   <div class="phone"><div class="moon"></div><div class="nm">سَكِينَة</div><div class="tm">الفجر · 05:42</div></div>
   <div class="glare"></div>
  </div>
@@ -390,8 +407,8 @@ $$('nav a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
 
 // toast/copy/share
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)};
-$('#copy').onclick=()=>{navigator.clipboard?.writeText('samicharrak21@gmail.com');toast('تم نسخ البريد ✓')};
-$('#share').onclick=()=>{if(navigator.share)navigator.share({title:'سامي شراك',url:location.href});else{navigator.clipboard?.writeText(location.href);toast('تم نسخ الرابط ✓')}};
+$('#copy').onclick=()=>{navigator.clipboard?.writeText('samicharrak21@gmail.com');toast(tr('تم نسخ البريد ✓'))};
+$('#share').onclick=()=>{if(navigator.share)navigator.share({title:tr('سامي شراك'),url:location.href});else{navigator.clipboard?.writeText(location.href);toast(tr('تم نسخ الرابط ✓'))}};
 
 // particle network background reacting to pointer
 const cv=$('#bg'),ctx=cv.getContext('2d');let W,H,pts=[];const dpr=Math.min(2,devicePixelRatio||1);
@@ -404,4 +421,23 @@ rs();addEventListener('resize',rs);
  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<L){ctx.strokeStyle=`rgba(124,92,255,${(1-d/L)*.35})`;ctx.lineWidth=dpr*.6;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
  requestAnimationFrame(draw)})();
 </script>
-</body></html>
+<div class="aurora"></div><button class="totop" id="totop" aria-label="العودة للأعلى"><svg viewBox="0 0 52 52"><defs><linearGradient id="tg"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#00dcc8"/></linearGradient></defs><circle class="bgc" cx="26" cy="26" r="24"/><circle class="fg" id="tring" cx="26" cy="26" r="24"/></svg>↑</button>
+<script>(()=>{const t=document.getElementById('totop'),r=document.getElementById('tring');
+addEventListener('scroll',()=>{const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-innerHeight||1);t.classList.toggle('on',h.scrollTop>600);r.style.strokeDashoffset=151*(1-p)},{passive:true});
+t.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('.head').forEach(h=>io.observe(h));
+addEventListener('pointerdown',e=>{const d=document.createElement('div');d.className='ripple';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),700)});})();</script><script>(()=>{const T={"المهارات": "Skills", "المشاريع": "Projects", "التطبيقات": "Apps", "المسيرة": "Journey", "الشهادات": "Certificates", "تواصل": "Contact", "متاح للمشاريع · الجزائر · عن بُعد": "Open to projects · Algeria · Remote", "سامي": "Sami", "شراك": "Charrak", "أبرمج واجهات المواقع": "I build website interfaces", "وأصنع بوتات. أحب أن يكون الموقع خفيفًا وسهل الاستخدام، وأشتغل غالبًا بـ React، وأبني بوتات لـ Discord و Telegram.": "and make bots. I like sites that are light and easy to use. I mostly work with React, and I build bots for Discord and Telegram.", "شاهد الأعمال ←": "View my work →", "تواصل معي": "Get in touch", "مشاريع منشورة": "Published projects", "شهادات HackerRank": "HackerRank certificates", "متاح للعمل": "Available for work", "مهندس واجهات": "Frontend engineer", "مطور بوتات": "Bot developer", "الجزائر → العالم": "Algeria → the world", "مشاريع 2026": "Projects 2026", "مشاريع": "Projects", "سنوات خبرة": "Years of experience", "تقنيات": "Technologies", "كوب قهوة": "Cups of coffee", "ما": "What I", "أصنعه": "build", "الخبرات الأساسية التي أشتغل عليها كل يوم.": "The core skills I work on every day.", "تصميم وتطوير الواجهات": "Interface design & development", "بناء بوتات ذكية": "Smart bot building", "دمج الذكاء الاصطناعي": "AI integration", "تصميم تجربة المستخدم": "User experience design", "الأدوات": "Tools", "والتقنيات": "& tech", "المنصات التي أستعملها يوميًا.": "The platforms I use daily.", "لغات البرمجة": "Programming languages", "أدوات ومنصات": "Tools & platforms", "أعمال": "Selected", "مختارة": "work", "7 مشاريع · 2024–2026. حرّك الماوس أو إصبعك فوق البطاقات.": "7 projects · 2024–2026. Move your mouse or finger over the cards.", "الكل": "All", "المنصة السينمائية": "Cinema Platform", "موقع لتصفح الأفلام والمسلسلات، اشتغلت فيه على السرعة وسهولة التنقل.": "A site for browsing movies and series, built for speed and easy navigation.", "منصة الروابط الذكية": "Smart Links Hub", "صفحة واحدة تجمع روابطي وحساباتي في مكان واحد.": "One page that gathers all my links and accounts in one place.", "ديوان الأندلس": "Diwan Al-Andalus", "مشروع شخصي أجمع فيه الموشحات والشعر الأندلسي.": "A personal project collecting Andalusian muwashshahat and poetry.", "Muslim · رفيق المسلم": "Muslim · Daily companion", "مواقيت الصلاة والأذكار والقرآن في موقع واحد.": "Prayer times, adhkar and the Quran in one site.", "NovaX · شبكة اجتماعية": "NovaX · Social network", "شبكة اجتماعية صغيرة بنيتها لأجرب النشر والتعليقات والحسابات.": "A small social network I built to experiment with posts, comments and accounts.", "Modern Artistry · ألعاب": "Modern Artistry · Games", "مجموعة ألعاب خفيفة تُلعب من المتصفح مباشرة.": "A collection of light games you play right in the browser.", "Codenames · لعبة الكلمات": "Codenames · Word game", "نسخة عربية من Codenames نلعبها مع الأصدقاء أونلاين.": "An Arabic version of Codenames to play online with friends.", "تطبيقات": "Mobile", "الجوال": "apps", "تطبيقات أندرويد مجانية بلا إعلانات.": "Free Android apps with no ads.", "★ مشروعي الأفضل": "★ My best project", "ANDROID · APK · مجاني بلا إعلانات": "ANDROID · APK · Free, no ads", "تطبيق سَكِينَة —": "Sakina app —", "رفيقك اليومي للصلاة والذكر والقرآن. مواقيت دقيقة، مصحف كامل بـ 114 سورة، أذكار الصباح والمساء، سبحة، قبلة، و3 ودجت للشاشة الرئيسية — في تطبيق واحد هادئ.": "Your daily companion for prayer, dhikr and the Quran. Accurate prayer times, the full Quran with 114 surahs, morning and evening adhkar, a tasbih, Qibla, and 3 home-screen widgets — in one calm app.", "مواقيت الصلاة": "Prayer times", "114 سورة": "114 surahs", "الأذكار والسبحة": "Adhkar & tasbih", "اتجاه القبلة": "Qibla direction", "3 ودجت": "3 widgets", "بلا إعلانات": "No ads", "زيارة موقع التطبيق ↗": "Visit the app site ↗", "تحميل APK ↓": "Download APK ↓", "سَكِينَة": "Sakina", "الفجر · 05:42": "Fajr · 05:42", "تطبيق الأندلس": "Al-Andalus app", "أول تطبيق أندرويد نشرته، بواجهة عربية بسيطة.": "The first Android app I published, with a simple Arabic interface.", "تطبيق الديوان": "Al-Diwan app", "نسخة الهاتف من الديوان، للقراءة دون فتح المتصفح.": "The mobile version of Al-Diwan, for reading without opening a browser.", "الزمنية": "timeline", "بداية الرحلة": "The beginning", "بدأت بـ HTML و CSS و JavaScript، وصنعت صفحات كثيرة للتجربة فقط.": "I started with HTML, CSS and JavaScript, building lots of pages just to experiment.", "تطوير البوتات": "Building bots", "صنعت أول بوتات Discord و Telegram، ثم صارت سيرفرات عربية تطلبها مني.": "I made my first Discord and Telegram bots, and Arabic servers started requesting them from me.", "تطبيقات الأندلس": "Al-Andalus apps", "نشرت تطبيقي الأندلس والديوان على أندرويد.": "I published the Al-Andalus and Al-Diwan apps on Android.", "الذكاء الاصطناعي": "Artificial intelligence", "أجرب إدخال أدوات الذكاء الاصطناعي في مشاريعي.": "Experimenting with bringing AI tools into my projects.", "الآن": "Now", "دراسة المحروقات": "Studying hydrocarbons", "أدرس حاليًا تخصص المحروقات، وأكمل البرمجة والمشاريع بجانب الدراسة.": "I'm currently studying hydrocarbons, and I keep coding and building projects alongside my studies.", "سيرفر الديسكورد": "Discord server", "إذا تحتاج بوت لسيرفرك أو عندك فكرة، تعال للسيرفر ونتكلم.": "Need a bot for your server or have an idea? Join the server and let's talk.", "الدخول ↗": "Join ↗", "والإنجازات": "& achievements", "ملفي على LinkedIn ↗": "My LinkedIn profile ↗", "Sami Charrak · 15 أكتوبر 2026": "Sami Charrak · October 15, 2026", "عرض الشهادة ↗": "View certificate ↗", "// تواصل": "// contact", "عندك": "Got an", "فكرة": "idea", "؟": "?", "راسلني ✉": "Email me ✉", "نسخ البريد": "Copy email", "مشاركة الموقع": "Share site", "تم نسخ البريد ✓": "Email copied ✓", "تم نسخ الرابط ✓": "Link copied ✓", "سامي شراك": "Sami Charrak", "القائمة": "Menu", "العودة للأعلى": "Back to top"};const R={};for(const k in T)R[T[k]]=k;
+const nodes=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+while(n=w.nextNode()){if(n.parentElement.closest('script,style,#role'))continue;const t=n.nodeValue.trim();if(T[t])nodes.push([n,t])}
+const attrs=[...document.querySelectorAll('[aria-label]')].filter(e=>T[e.getAttribute('aria-label')]).map(e=>[e,e.getAttribute('aria-label')]);
+let L='ar';window.tr=s=>L==='en'&&T[s]?T[s]:s;
+const btn=document.getElementById('lang');
+function apply(l){L=l;const en=l==='en';document.documentElement.lang=l;document.documentElement.dir=en?'ltr':'rtl';
+nodes.forEach(([n,a])=>{const v=n.nodeValue,cur=v.trim();n.nodeValue=v.replace(cur,en?T[a]:a)});
+attrs.forEach(([e,a])=>e.setAttribute('aria-label',en?T[a]:a));
+document.title=en?'Sami Charrak — Frontend & Bot Developer':document.title.replace('Sami Charrak — Frontend & Bot Developer',window.__t0);
+btn.textContent=en?'ع':'EN';btn.setAttribute('aria-label',en?'التبديل إلى العربية':'Switch to English');try{localStorage.setItem('lang',l)}catch(e){}}
+window.__t0=document.title;
+btn.onclick=()=>{document.body.classList.add('swap');setTimeout(()=>{apply(L==='ar'?'en':'ar');document.body.classList.remove('swap')},350)};
+let s=null;try{s=localStorage.getItem('lang')}catch(e){}if(s==='en'||(!s&&!/^ar/i.test(navigator.language||'')))apply('en');})();</script></body></html>
